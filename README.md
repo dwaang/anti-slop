@@ -1,78 +1,120 @@
 # Anti-slop
 
-One writing skill for Russian and English. It has five modes: cleanup of filler, AI cliches and bureaucratese; structural editing; Russian proofreading; Russian UI copy; and game localization. Facts and the author's voice stay.
+**One writing skill for Russian and English. It cuts the filler and keeps your facts and your voice.**
 
-Use it for interface text, dialogue, descriptions, documentation and everyday prose. It combines Stop-Slop, Humanizer, russian-writing-skills and its own UI copy notes ([credits](THIRD_PARTY_NOTICES.md)). It does not detect AI authorship or guarantee a particular detector score.
+You know this kind of text: "In today's fast-paced world, it's important to note that our innovative solution unlocks new horizons." Plenty of words, and you still don't know what the thing does.
 
-## Install as a skill
+Anti-slop turns it back into something a person would say. It edits posts, docs, game dialogue and buttons, proofreads Russian, and localizes games.
 
-This repository contains an agent skill, not an application extension or an always-on text filter. Your assistant must discover and load `SKILL.md` before its instructions can affect an answer.
+## Before and after
 
-For Codex on this Windows setup:
+### Marketing copy
+
+> **Before:** In today's digital landscape, our game isn't just a puzzle. It's a journey that unlocks a tapestry of challenges. Every level costs one key.
+>
+> **After:** A puzzle game. Every level costs one key.
+
+The hype goes. The rule about keys stays. Nothing new gets invented to fill the gap.
+
+### Russian bureaucratese
+
+> **Было:** Стоит отметить, что в целях сохранения прогресса необходимо осуществить нажатие на кнопку «Сохранить».
+>
+> **Стало:** Нажмите «Сохранить», чтобы не потерять прогресс.
+
+### Editing
+
+> **Before:** In this post I want to talk about our update. The update makes loading faster. In other words, you will wait less when the game starts.
+>
+> **After:** The update makes the game load faster.
+
+### Proofreading
+
+> **Было:** вчера хотел задеплоеть фичу но пайплайн упал
+>
+> **Стало:** Вчера хотел задеплоить фичу, но пайплайн упал.
+
+Typos and the comma get fixed. The slang stays, because it's yours.
+
+### Interface text
+
+> **Было:** Ошибка 403
+>
+> **Стало:** У вас нет доступа к этому разделу. Попросите доступ у администратора.
+
+This one needs context: the skill has to know that an administrator can grant access. Without that, it asks.
+
+### Game localization
+
+> **Source:** Hold {interact} to open the airlock
+>
+> **Russian:** Удерживайте {interact}, чтобы открыть шлюз
+
+The placeholder survives untouched.
+
+## How it differs from a word blacklist
+
+| Blind replacement | Anti-slop |
+|---|---|
+| Deletes every "really" and "just" | Deletes one when the sentence means the same without it |
+| Breaks up every list of three | Keeps three items when there are three |
+| Fills vague text with made-up numbers | Asks, or leaves the uncertainty in |
+| Rewrites a character's voice into neutral prose | Keeps the joke and the way the character talks |
+| Treats a proofread as a rewrite | Fixes errors and leaves the style alone |
+
+It is not an AI detector and does not promise to get text past one.
+
+## Five modes
+
+| Ask for | You get |
+|---|---|
+| "Make this sound less like ChatGPT" | Cleanup of filler, AI cliches and bureaucratese |
+| "Сократи", "tighten this" | Better order and logic, fewer words |
+| "Вычитай" | Russian spelling and punctuation only |
+| "Перепиши тексты кнопок" | Russian interface copy |
+| "Переведи игру" | Translation with a glossary and checks |
+
+The localization mode comes with a starter glossary in 30 language editions and scripts that check CSV files, write translations into a copy of an Excel file, prepare Steam store drafts and estimate whether a label fits. Details are in the [localization guide](localization/GUIDE.md).
+
+## Install
+
+Claude Code, for all projects:
+
+```powershell
+git clone https://github.com/dwaang/anti-slop.git "$HOME/.claude/skills/anti-slop"
+```
+
+Codex:
 
 ```powershell
 git clone https://github.com/dwaang/anti-slop.git "$HOME/.codex/skills/anti-slop"
 ```
 
-For Claude Code, clone into `~/.claude/skills/anti-slop` (all projects) or your project's `.claude/skills/anti-slop`. If the target already exists, update that checkout instead of cloning another nested folder. The resulting path must be `anti-slop/SKILL.md`, not `anti-slop/anti-slop/SKILL.md`.
-
-Start a new assistant session after installation. In Codex, explicitly invoke:
+Start a new session, then ask:
 
 ```text
-Use $anti-slop to shorten this text without changing its meaning:
+Use anti-slop on this text:
 [paste text]
 ```
 
-Automatic selection depends on the host and the request. `agents/openai.yaml` permits implicit invocation; it cannot force a host to load the skill. A `metadata.triggers` list is not an activation hook. For other assistants, follow their documented skill discovery mechanism or supply `SKILL.md` explicitly; installation paths are not interchangeable.
+The folder must contain `SKILL.md` directly. If your assistant ignores the skill, name it in the request.
 
-## Game localization
+## For developers
 
-[localization/GUIDE.md](localization/GUIDE.md) holds the workflow, a 30-language starter glossary and scripts for CSV, Excel and Steam store files. The scripts need Python 3.9 or later; the width estimate also needs Pillow. Run the tests from the repository root:
+The scripts need Python 3.9 or later, and the width estimate also needs Pillow. Run the checks from the repository root:
+
+```powershell
+python check.py
+```
 
 ```powershell
 python -m unittest discover -s tests
 ```
 
-## Punctuation
+## Credits and license
 
-Use words and ordinary sentence structure instead of em or en dashes. Keep other dashes to a minimum. This applies to prose, not required code, URLs or minus signs.
+Anti-slop builds on Stop-Slop, Humanizer, russian-writing-skills and Game-Localization. See [third-party notices](THIRD_PARTY_NOTICES.md). License: [MIT](LICENSE).
 
-Never separate words or values with a middle dot (`·`) or a bullet (`•`), including in UI text. Use a sentence, a comma, a colon, a new line, or an em space for a layout gap.
+---
 
-## Examples
-
-### Interface (RU)
-
-Before: «Для осуществления перехода к следующему сектору необходимо нажать кнопку „Продолжить“».
-
-After: «Нажми „Продолжить“, чтобы открыть следующий сектор».
-
-The action and result stay; the noun chain goes.
-
-### Game description (EN)
-
-Before: "Explore an extraordinary world of forgotten memes. It's not just excavation; it's a journey through internet history. Spend bandwidth to clear cells and recover relics."
-
-After: "Spend bandwidth to clear cells and recover forgotten internet relics."
-
-No mechanics or statistics were added to replace the hype.
-
-### Character voice (RU)
-
-Before: «КЭШ: Стоит отметить, что пароль был написан на обороте. Очень надёжно».
-
-After: «КЭШ: Пароль на обороте. Очень надёжно».
-
-The dry joke stays.
-
-### Keep what works
-
-"Do not close the app while saving." stays unchanged. The warning needs its negative construction.
-
-## Troubleshooting
-
-If edits look unchanged, first explicitly invoke the skill on a paragraph containing filler. Check that the host lists `anti-slop`, that `SKILL.md` has valid YAML frontmatter, and that the installation is not nested. Do not expect an already running session to reload files automatically.
-
-Version 6 merges the separate editing, proofreading, UI copy and game localization skills into this one. Model behavior still needs checking in each supported host.
-
-More examples: [references/examples.md](references/examples.md). License: [MIT](LICENSE).
+*This page was written with the anti-slop skill itself.*
