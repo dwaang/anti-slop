@@ -1,8 +1,8 @@
 # Anti-slop
 
-A writing skill for Russian and English. It removes filler, inflated claims and bureaucratic wording while preserving the facts and the author's voice.
+One writing skill for Russian and English. It has five modes: cleanup of filler, AI cliches and bureaucratese; structural editing; Russian proofreading; Russian UI copy; and game localization. Facts and the author's voice stay.
 
-Use it for interface text, dialogue, descriptions, documentation and everyday prose. It draws on Stop-Slop and Humanizer editing approaches. It does not detect AI authorship or guarantee a particular detector score.
+Use it for interface text, dialogue, descriptions, documentation and everyday prose. It combines Stop-Slop, Humanizer, russian-writing-skills and its own UI copy notes ([credits](THIRD_PARTY_NOTICES.md)). It does not detect AI authorship or guarantee a particular detector score.
 
 ## Install as a skill
 
@@ -14,7 +14,7 @@ For Codex on this Windows setup:
 git clone https://github.com/dwaang/anti-slop.git "$HOME/.codex/skills/anti-slop"
 ```
 
-For Claude Code, clone into your project's `.claude/skills/anti-slop` directory. If the target already exists, update that checkout instead of cloning another nested folder. The resulting path must be `anti-slop/SKILL.md`, not `anti-slop/anti-slop/SKILL.md`.
+For Claude Code, clone into `~/.claude/skills/anti-slop` (all projects) or your project's `.claude/skills/anti-slop`. If the target already exists, update that checkout instead of cloning another nested folder. The resulting path must be `anti-slop/SKILL.md`, not `anti-slop/anti-slop/SKILL.md`.
 
 Start a new assistant session after installation. In Codex, explicitly invoke:
 
@@ -24,6 +24,14 @@ Use $anti-slop to shorten this text without changing its meaning:
 ```
 
 Automatic selection depends on the host and the request. `agents/openai.yaml` permits implicit invocation; it cannot force a host to load the skill. A `metadata.triggers` list is not an activation hook. For other assistants, follow their documented skill discovery mechanism or supply `SKILL.md` explicitly; installation paths are not interchangeable.
+
+## Game localization
+
+[localization/GUIDE.md](localization/GUIDE.md) holds the workflow, a 30-language starter glossary and scripts for CSV, Excel and Steam store files. The scripts need Python 3.9 or later; the width estimate also needs Pillow. Run the tests from the repository root:
+
+```powershell
+python -m unittest discover -s tests
+```
 
 ## Punctuation
 
@@ -43,9 +51,9 @@ The action and result stay; the noun chain goes.
 
 ### Game description (EN)
 
-Before: ?Explore an extraordinary world of forgotten memes. It's not just excavation; it's a journey through internet history. Spend bandwidth to clear cells and recover relics.?
+Before: "Explore an extraordinary world of forgotten memes. It's not just excavation; it's a journey through internet history. Spend bandwidth to clear cells and recover relics."
 
-After: ?Spend bandwidth to clear cells and recover forgotten internet relics.?
+After: "Spend bandwidth to clear cells and recover forgotten internet relics."
 
 No mechanics or statistics were added to replace the hype.
 
@@ -59,12 +67,12 @@ The dry joke stays.
 
 ### Keep what works
 
-?Do not close the app while saving.? stays unchanged. The warning needs its negative construction.
+"Do not close the app while saving." stays unchanged. The warning needs its negative construction.
 
 ## Troubleshooting
 
 If edits look unchanged, first explicitly invoke the skill on a paragraph containing filler. Check that the host lists `anti-slop`, that `SKILL.md` has valid YAML frontmatter, and that the installation is not nested. Do not expect an already running session to reload files automatically.
 
-The former version used rigid rhythm rules and illustrative metrics that were not present in its source examples. Version 5 replaces these with a source comparison and context-sensitive edits. Real installation and model behavior still need checking in each supported host.
+Version 6 merges the separate editing, proofreading, UI copy and game localization skills into this one. Model behavior still needs checking in each supported host.
 
 More examples: [references/examples.md](references/examples.md). License: [MIT](LICENSE).

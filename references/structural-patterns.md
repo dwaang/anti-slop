@@ -1,49 +1,30 @@
-# Structural Tells & Anti-Patterns
+# Structural tells
 
-## 1. The "Not X, but Y" Antithesis Formula
-- **The Pattern:** Setting up a fake negative claim just to dramatize the positive half.
-  - *EN:* "It's not just a tool, it's a paradigm shift." / "This isn't about code; it's about craft."
-  - *RU:* «Это не просто игра, это настоящее погружение...» / «Дело не в графике, дело в атмосфере.»
-- **The Fix:** State the positive claim directly. Delete the strawman negative half.
-  - *Better:* "The game focuses on atmosphere rather than visual fidelity." / «Игра делает ставку на густую атмосферу.»
+Fix these when they add no meaning. Keep real comparisons, real lists and intentional rhythm.
 
----
+## Sentences
 
-## 2. Monotonous Cadence & Lack of "Burstiness"
-- **The Problem:** LLM sentences naturally cluster around equal lengths (18-24 words per sentence). Paragraphs resemble metronomic blocks without rhythmic peaks or valleys.
-- **The Fix (Burstiness):** Human writing is jagged. Alternate:
-  - 3-word punchy sentence.
-  - A complex sentence with a sub-clause and real data.
-  - A medium conversational sentence.
-- **Test:** Read the text out loud. If your voice sounds like a robotic train rhythm, cut a long sentence in half and vary sentence lengths.
+- **Fake contrast.** "It's not X, it's Y", "Не просто X, а Y". State Y.
+- **Negative listing.** "Not a X. Not a Y. A Z." State Z.
+- **Rhetorical setup.** "What if I told you", "Think about it", a question answered at once. Make the point.
+- **Dramatic fragments.** "Speed. That's it. That's the trade-off." Write a full sentence.
+- **Participle tail.** "..., thereby ensuring scalability", «..., тем самым обеспечив». Drop it or state the real result.
+- **False agency.** "The data tells us", "the decision emerged". Name who did it, when known. An inanimate subject doing what it does ("the firewall blocks requests") is fine.
+- **Distant narrator.** "People tend to...", "This is why...". Speak to the reader or name the actor.
+- **Paired padding.** "both X and Y", "not only but also", «как..., так и». Simplify.
+- **Sweeping extremes.** "everyone", "always", "nobody" with no evidence.
+- **Synonym cycling.** Three names for one thing. Repeat the name.
 
----
+## Text shape
 
-## 3. Forced Triads (The Tricolon Addiction)
-- **The Problem:** Grouping everything into groups of 3 (three adjectives, three examples, three bullet points).
-  - *EN:* "Fast, reliable, and secure." / "Innovation, passion, and excellence."
-  - *RU:* «Быстро, удобно и надежно.» / «Творчество, вдохновение и результат.»
-- **The Fix:** Two items are punchier than three. If an item is fluff, cut it down to one or two concrete items.
+- Lists of three by habit. Keep as many items as exist.
+- Every paragraph the same length and ending on a punchline or summary.
+- Even coverage of items that are not equally important.
+- Bullets where the content is a connected argument.
+- An ending that repeats the intro, or an upbeat slogan about the future.
+- Bold lead-ins on every bullet, decorative emoji.
+- "N things I learned" wrappers and ritual calls to like or comment.
 
----
+## Overcorrection
 
-## 4. Em Dash (—) Overuse
-- **The Problem:** LLMs use em dashes as a universal clutch to avoid structuring dependent clauses.
-- **The Fix:** Limit dashes strictly. Replace with periods (split sentences), commas, parentheses, or colons. Never use more than one em dash per 3-4 paragraphs unless quoting human speech.
-
----
-
-## 5. Participle Tag-Alongs (-ing / деепричастные хвосты)
-- **The Problem:** Bolting a vague analytical consequence onto the tail of a factual sentence.
-  - *EN:* "We migrated to Postgres, thereby ensuring enhanced scalability for future growth."
-  - *RU:* «Мы перешли на Postgres, тем самым обеспечив масштабируемость системы на годы вперед.»
-- **The Fix:** Keep the action and the real consequence without the hollow participle tail:
-  - *Better:* "We migrated to Postgres. Queries now run twice as fast." / «Мы перешли на Postgres, и время выполнения запросов сократилось вдвое.»
-
----
-
-## 6. Formatting Decoration Spoilage
-- **Bolding everything:** Putting bold text on every first phrase in a bullet list or throughout every paragraph.
-- **Excessive Emojis:** 🚀 💡 🔥 in technical or professional prose.
-- **The Fix:** Reserve bolding exclusively for UI elements, key warnings, or genuine terminology definitions.
-
+A device used to sound human becomes a new tell: a short punch at the end of every paragraph, «беда в том, что» three times, forced slang, invented "I" experience, your own hype in place of theirs.
